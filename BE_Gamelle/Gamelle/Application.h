@@ -10,6 +10,7 @@
 #include "src/devices/TrappeServo.h"
 #include "src/feeder/Quota.h"
 #include "src/feeder/Distribution.h"
+#include "src/devices/Bouton.h"
     
 class Application{
 public :
@@ -21,6 +22,7 @@ private:
   TrappeServo trappe {Reglages::brocheServo, Reglages::setAngleFerme, Reglages::setAngleOuvert};
   Quota quota{Reglages::portionsParJour,Reglages::portionsPourBouton,Reglages::attenteEntrePortions};
   Distribution distribution{trappe, Reglages::dureeOuverture,Reglages::dureeFermeture};
+  Bouton bouton{Reglages::brocheBouton,Reglages::dureeAntiRebondBouton};
   bool prete = false;
 };
 #endif

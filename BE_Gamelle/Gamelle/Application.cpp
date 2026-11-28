@@ -1,5 +1,5 @@
 /*********************************************************************
- * @file  Apllication.cpp
+ * @file  Application.cpp
  * @author Pablo Pagnoux et Claire Dewalle
  * @brief Fichier source de l'application pour un prototype de gamelle connectée basée sur un ESP8266
  *********************************************************************/
@@ -7,6 +7,7 @@
 
 void Application::demarrer() {
   trappe.demarrer();
+  bouton.init();
   Serial.begin(Reglages::vitesseSerie);
 
   prete=quota.reglagesValides();
@@ -15,7 +16,7 @@ void Application::demarrer() {
     return;
   }
   Serial.println("Gamelle : mode demo");
-  Serial.println("a = arrivee, m = bouton, n = lendemain, ? = compteur");
+  Serial.println("a = arrivee, n = lendemain, ? = compteur");
   afficherCompteur();
 }
 
@@ -29,15 +30,15 @@ void Application::tour() {
     quota.compter(demandeFinie, maintenant);
     Serial.println("Distribution terminee.");
     afficherCompteur();
+
+  } if (bouton.nouvelAppui(maintenant)) {
+    demanderPortion(Demande::Bouton, maintenant);
+    return;
   } if (Serial.available() == 0) {
     return;
   } switch (Serial.read()) {
     case 'a':
         demanderPortion(Demande::Arrivee, maintenant);
-        break;
-
-    case 'm':
-        demanderPortion(Demande::Bouton, maintenant);
         break;
 
     case 'n':

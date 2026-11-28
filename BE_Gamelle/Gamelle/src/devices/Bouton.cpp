@@ -6,6 +6,13 @@ Bouton::Bouton(int broche, unsigned long dureeAntiRebond){
     this->dureeAntiRebond=dureeAntiRebond;
 }
 
+void Bouton::init() {
+    pinMode(broche, INPUT_PULLUP);
+    derniereLecture = digitalRead(broche);
+    etatStable = derniereLecture;
+    instantChangement = millis();
+}
+
 bool Bouton::nouvelAppui(unsigned long maintenant) {
     const int lecture = digitalRead(broche);
 
