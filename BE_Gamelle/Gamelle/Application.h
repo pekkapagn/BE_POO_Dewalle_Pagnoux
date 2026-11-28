@@ -23,6 +23,7 @@ private:
   Quota quota{Reglages::portionsParJour,Reglages::portionsPourBouton,Reglages::attenteEntrePortions};
   Distribution distribution{trappe, Reglages::dureeOuverture,Reglages::dureeFermeture};
   Bouton bouton{Reglages::brocheBouton,Reglages::dureeAntiRebondBouton};
+  CapteurPresence capteurPresence{Reglages::brocheCapteurPresence,Reglages::duree_stabilisation,Reglages::seuil};
   bool prete = false;
 };
 #endif

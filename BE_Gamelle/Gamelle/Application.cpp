@@ -8,6 +8,7 @@
 void Application::demarrer() {
   trappe.demarrer();
   bouton.init();
+  capteurPresence.init();
   Serial.begin(Reglages::vitesseSerie);
 
   prete=quota.reglagesValides();
@@ -34,6 +35,8 @@ void Application::tour() {
   } if (bouton.nouvelAppui(maintenant)) {
     demanderPortion(Demande::Bouton, maintenant);
     return;
+  } if (capteurPresence.nouvelleArrivee(maintenant)) { //Test du capteur à ultrasons
+    Serial.println("ARRIVEE");
   } if (Serial.available() == 0) {
     return;
   } switch (Serial.read()) {
