@@ -1,0 +1,5 @@
+#ifndef CAPTEURPRESENCE
+#define CAPTEURPRESENCE
+
+
+#endif
