@@ -11,6 +11,7 @@
 #include "src/feeder/Quota.h"
 #include "src/feeder/Distribution.h"
 #include "src/devices/Bouton.h"
+#include "src/devices/CapteurPresence.h"
     
 class Application{
 public :
@@ -23,7 +24,7 @@ private:
   Quota quota{Reglages::portionsParJour,Reglages::portionsPourBouton,Reglages::attenteEntrePortions};
   Distribution distribution{trappe, Reglages::dureeOuverture,Reglages::dureeFermeture};
   Bouton bouton{Reglages::brocheBouton,Reglages::dureeAntiRebondBouton};
-  CapteurPresence capteurPresence{Reglages::brocheCapteurPresence,Reglages::duree_stabilisation,Reglages::seuil};
+  CapteurPresence capteurPresence{Reglages::brocheCapteurPresence,Reglages::duree_stabilisation,Reglages::seuil, Reglages::periodeMesure};
   bool prete = false;
 };
 #endif

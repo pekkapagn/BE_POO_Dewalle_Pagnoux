@@ -28,10 +28,11 @@ namespace Reglages {
     constexpr uint32_t dureeFermeture = 200;
     constexpr uint32_t attenteEntrePortions = 1000;
     constexpr unsigned long dureeAntiRebondBouton = 30;
-    constexpr unsigned long duree_stabilisation = 300;
-
+    constexpr unsigned long duree_stabilisation = 300; //CapteurPresence
+    constexpr unsigned long periodeMesure = 100;//CapteurPresence
+    
     //distance seuil presence
-    int seuil = 25 //en cm
+    constexpr int seuil = 25; //en cm
 
 }
 

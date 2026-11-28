@@ -1,17 +1,18 @@
 #include "CapteurPresence.h"
 #include <Arduino.h>
 
-CapteurPresence::CapteurPresence(int broche, unsigned long duree_stabilisation, int seuil){
-    this->broche=broche;
+CapteurPresence::CapteurPresence(int broche, unsigned long duree_stabilisation, int seuil, unsigned long periodeMesure) : ultrasonic(broche)
+{
     this->duree_stabilisation=duree_stabilisation;
     this->seuil=seuil;
+    this->periodeMesure=periodeMesure;
 }
 
 void CapteurPresence::init(){
-    Ultrasonic ultrasonic(Reglages::brocheCapteurPResence);
-    derniereLecture = ultrasonic.MeasureInCentimeters();
-    etatStable = derniereLecture;
+    dernierePresence = false;
+    presenceStable = false;
     instantChangement = millis();
+    derniereMesure = instantChangement - periodeMesure;
 }
 
 bool CapteurPresence::nouvelleArrivee(unsigned long maintenant) {

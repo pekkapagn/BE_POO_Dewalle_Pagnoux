@@ -1,20 +1,23 @@
 #ifndef CAPTEURPRESENCE
 #define CAPTEURPRESENCE
 
-#include "Ultrasonic.h"
+#include <Ultrasonic.h>
 
-class CapteurPresence:
+class CapteurPresence {
 public:
-    CapteurPresence(int broche, unsigned long duree_stabilisation, int seuil);
-    init();
-    nouvelleArrivee(unsigned long maintenant);
+    CapteurPresence(int broche, unsigned long duree_stabilisation, int seuil, unsigned long periodeMesure);
+    void init();
+    bool nouvelleArrivee(unsigned long maintenant);
     int distance();
 private: 
-    int broche;
+    Ultrasonic ultrasonic;
     unsigned long duree_stabilisation; //en ms
     int seuil;
 
-    bool presenceBrute = false;
+    bool dernierePresence = false;
     bool presenceStable = false;
-    unsigned long dernierChangement = 0;
+    unsigned long instantChangement = 0;
+    unsigned long derniereMesure = 0;
+    unsigned long periodeMesure;
+};
 #endif
