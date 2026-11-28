@@ -34,10 +34,8 @@ void Application::tour() {
 
   } if (bouton.nouvelAppui(maintenant)) {
     demanderPortion(Demande::Bouton, maintenant);
-    return;
   } if (capteurPresence.nouvelleArrivee(maintenant)) {
     demanderPortion(Demande::Arrivee, maintenant);
-    return;
   } if (Serial.available() == 0) {
     return;
   } switch (Serial.read()) {
