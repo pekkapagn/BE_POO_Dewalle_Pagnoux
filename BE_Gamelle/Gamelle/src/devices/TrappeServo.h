@@ -18,16 +18,16 @@ public:
 
     //définitions obligatoires liées à l'héritage
     void demarrer() override {
-        servo.attach(broche);
+        Moteur.attach(broche);
         fermer();
     }; 
 
     void ouvrir() override {
-        servo.write(angleOuvert);
+        Moteur.write(angleOuvert);
     };
 
     void fermer() override {
-        servo.write(angleFerme);
+        Moteur.write(angleFerme);
     };
 
 private:

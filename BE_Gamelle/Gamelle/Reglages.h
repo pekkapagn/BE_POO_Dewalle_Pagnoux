@@ -13,8 +13,8 @@ namespace Reglages {
     constexpr bool ledAllumeeAvecLow = true;
 
     //a régler en fonction du degré d'ouverture désiré de la trappe 
-    constexpr int setAngleOuvert = 100;
-    constexpr int setAngleFerme = 80;
+    constexpr int setAngleOuvert = 0;
+    constexpr int setAngleFerme = 180;
 
     constexpr int portionsParJour = 4;
     constexpr int portionsPourBouton = 1;
