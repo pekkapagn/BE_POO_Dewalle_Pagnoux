@@ -40,7 +40,9 @@ void Application::tour() {
     case 'a':
         demanderPortion(Demande::Arrivee, maintenant);
         break;
-
+    case 'm':
+        demanderPortion(Demande::Bouton, maintenant);
+        break;
     case 'n':
         if (distribution.enCours()) {
             Serial.println("Attends que la trappe se ferme.");
