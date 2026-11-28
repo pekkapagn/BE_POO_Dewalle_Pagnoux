@@ -1,11 +1,14 @@
 #ifndef CAPTEURPRESENCE
 #define CAPTEURPRESENCE
 
+#include "Ultrasonic.h"
+
 class CapteurPresence:
 public:
     CapteurPresence(int broche, unsigned long duree_stabilisation, int seuil);
     init();
-    nouvelleArrivee(maintenant)
+    nouvelleArrivee(unsigned long maintenant);
+    int distance();
 private: 
     int broche;
     unsigned long duree_stabilisation; //en ms

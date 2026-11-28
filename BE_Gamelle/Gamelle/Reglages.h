@@ -10,6 +10,7 @@ namespace Reglages {
     constexpr int brocheLed = LED_BUILTIN;
     constexpr int brocheServo = D7; 
     constexpr int brocheBouton = D6; 
+    constexpr int brocheCapteurPresence = D3;
 
     //LED
     constexpr bool ledAllumeeAvecLow = true;
@@ -27,6 +28,11 @@ namespace Reglages {
     constexpr uint32_t dureeFermeture = 200;
     constexpr uint32_t attenteEntrePortions = 1000;
     constexpr unsigned long dureeAntiRebondBouton = 30;
+    constexpr unsigned long duree_stabilisation = 300;
+
+    //distance seuil presence
+    int seuil = 25 //en cm
+
 }
 
 #endif
